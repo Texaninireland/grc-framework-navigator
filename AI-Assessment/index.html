@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<meta name="description" content="Take GRC Ahead’s free eight-question AI governance readiness assessment. Identify gaps and explore governance software or paid expert guidance." />
+<meta name="description" content="Take GRC Ahead’s free eight-question AI governance readiness assessment. Identify gaps and see which GRC Ahead plan or written expert assessment fits your next step." />
 <title>Free AI Governance Readiness Assessment | GRC Ahead</title>
 <style>
 :root{
@@ -163,13 +163,13 @@ td{padding:12px;border-bottom:1px solid var(--line);vertical-align:top;font-size
         <div id="primaryRecommendation" style="margin:16px 0"></div>
         <p style="margin-top:18px">Explore other ways GRC Ahead can help:</p>
         <div class="offering-links">
-          <a class="offering-link" href="https://www.grcahead.com" target="_blank" rel="noopener noreferrer">Explore GRC Ahead and our services</a>
-          <a class="offering-link" href="https://www.grcahead.com" target="_blank" rel="noopener noreferrer">Governance Command Centre — product information coming soon</a>
-          <a class="offering-link" href="https://www.grcahead.com" target="_blank" rel="noopener noreferrer">AI Governance Edition — product information coming soon</a>
-          <a class="offering-link" href="https://grcahead.com/ai-governance-gap-assessment" target="_blank" rel="noopener noreferrer">AI Governance Gap Assessment: $495 USD fixed-fee professional review</a>
-          <a class="offering-link" href="https://grcahead.com/discovery-call" target="_blank" rel="noopener noreferrer">$100 paid 45-minute consultation</a>
+          <a class="offering-link" href="https://grcahead.com/plans/discover" target="_blank" rel="noopener noreferrer">Discover — find the AI tools in use and assess their risks · €79 a month</a>
+          <a class="offering-link" href="https://grcahead.com/plans/manage" target="_blank" rel="noopener noreferrer">Manage — decide, approve and set rules for AI use · €149 a month</a>
+          <a class="offering-link" href="https://grcahead.com/plans/govern" target="_blank" rel="noopener noreferrer">Compliance — show readiness for AI laws and frameworks · €249 a month</a>
+          <a class="offering-link" href="https://grcahead.com/ai-governance-gap-assessment" target="_blank" rel="noopener noreferrer">Expert AI Governance Assessment — written human review of up to three AI use cases · €495 fixed</a>
+          <a class="offering-link" href="https://grcahead.com/plans" target="_blank" rel="noopener noreferrer">Compare all plans</a>
         </div>
-        <p style="font-size:12px;margin-top:16px">Software purchases are not available through this assessment until the relevant products have passed release checks and their product pages are live.</p>
+        <p style="font-size:12px;margin-top:16px">Prices are in euro. Annual billing is also available on each plan page. Each plan includes everything in the plans before it.</p>
       </div>
       <div class="small" style="margin-top:14px">Important: laws and obligations can depend on jurisdiction, role, sector, size, activity, system classification and contractual requirements. Always confirm detailed applicability before relying on a result.</div>
     </div>
@@ -282,27 +282,42 @@ function renderNext(){
   renderRecommendation();
 }
 function renderRecommendation(){
-  const noCount=Q.filter(q=>A[q[0]]==='no').length;
-  const unsureCount=Q.filter(q=>A[q[0]]==='unsure').length;
   const isComplete=Q.every(q=>A[q[0]]);
   const detail=document.getElementById('recommendationText');
   const action=document.getElementById('primaryRecommendation');
   if(!isComplete){detail.textContent='Complete all eight questions to receive a recommendation tailored to your responses.';action.innerHTML='';return;}
-  let message, label, href='https://www.grcahead.com';
-  if(noCount>=4 || (A.q2==='no' && A.q3==='no')){
-    message='Several foundations of AI governance appear to be missing. Start with the fixed-fee $495 USD AI Governance Gap Assessment for a written review and a practical 30-day action plan, or book a $100 paid consultation to decide what to prioritise.';
-    label='Explore the $495 AI Governance Gap Assessment';
-    href='https://grcahead.com/ai-governance-gap-assessment';
-  }else if(noCount>=1 || unsureCount>=3){
-    message='You have some governance practices in place, but there are gaps or uncertainties to address. GRC Ahead’s AI Governance Edition is designed for organisations looking to structure their AI governance work. Product details will be published after release approval.';
-    label='Explore GRC Ahead’s AI governance services';
-  }else{
-    message='Your answers suggest a foundation for AI governance. Consider whether a broader Governance Command Centre would help maintain oversight, assessments, controls and evidence across your organisation. Product details will be published after release approval.';
-    label='Explore GRC Ahead’s governance solutions';
-  }
+  const rec=recommendFor(A);
+  const message=rec.message, label=rec.label, href=rec.href;
   detail.textContent=message;
   const link=document.createElement('a');link.className='recommendation-button';link.href=href;link.target='_blank';link.rel='noopener noreferrer';link.textContent=label;
   action.replaceChildren(link);
+}
+function recommendFor(A){
+  const ids=['q1','q2','q3','q4','q5','q6','q7','q8'];
+  const noCount=ids.filter(i=>A[i]==='no').length;
+  const unsureCount=ids.filter(i=>A[i]==='unsure').length;
+  if(noCount>=4 || (A.q2==='no' && A.q3==='no')){
+    return {category:'foundations',
+      message:'Several foundations of AI governance appear to be missing. The Expert AI Governance Assessment (€495 fixed) gives you a written review by GRC Ahead of up to three AI use cases and a practical 30-day action plan. If you prefer to start yourself, the Discover plan (€79 a month) helps you find the AI tools in use and assess their risks.',
+      label:'Explore the €495 Expert AI Governance Assessment',
+      href:'https://grcahead.com/ai-governance-gap-assessment'};
+  }
+  if((noCount>=1 || unsureCount>=3) && A.q1!=='yes'){
+    return {category:'visibility',
+      message:'You have some governance practices in place, but you do not yet have a clear picture of the AI tools in use. The Discover plan (€79 a month) helps you find them, record them in an AI inventory and assess their risks, with a personalised AI governance plan.',
+      label:'See the Discover plan',
+      href:'https://grcahead.com/plans/discover'};
+  }
+  if(noCount>=1 || unsureCount>=3){
+    return {category:'structure',
+      message:'You know which AI tools are in use, but there are gaps or uncertainties in how AI use is decided, approved and documented. The Manage plan (€149 a month) adds a risk register, an AI use policy builder, an approved AI register and an approval workflow.',
+      label:'See the Manage plan',
+      href:'https://grcahead.com/plans/manage'};
+  }
+  return {category:'established',
+    message:'Your answers suggest a foundation for AI governance. The Compliance plan (€249 a month) shows which AI laws may apply to your organisation and checks your readiness against the EU AI Act, ISO/IEC 42001 and NIST AI RMF, with a gap analysis and an improvement plan. This is a readiness view, not legal advice.',
+    label:'See the Compliance plan',
+    href:'https://grcahead.com/plans/govern'};
 }
 function showSection(id){
   if(id!=='assessment' && Object.keys(A).length < Q.length){
