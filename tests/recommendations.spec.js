@@ -13,7 +13,8 @@ const cases = [
   ['established: all yes', all('yes'), 'established', '/plans/govern', '€249'],
   ['established: two unsure', { ...all('yes'), q7: 'unsure', q8: 'unsure' }, 'established', '/plans/govern', '€249'],
 ];
-const banned = /\$\s?\d|USD|consultation|discovery-call|coming soon|Command Centre|Governance Edition|book a|compliant|certified/i;
+// Plan display name is Govern (owner, 23 Dec 2026); "Compliance plan" is retired.
+const banned = /Compliance plan|Compliance —|\$\s?\d|USD|consultation|discovery-call|coming soon|Command Centre|Governance Edition|book a|compliant|certified/i;
 (async () => {
   const browser = await chromium.launch();
   const page = await browser.newPage();
@@ -27,7 +28,7 @@ const banned = /\$\s?\d|USD|consultation|discovery-call|coming soon|Command Cent
     const text = await page.locator('#recommendationText').innerText();
     const btn = page.locator('#primaryRecommendation a');
     const got = await btn.getAttribute('href');
-    const ok = r.category === cat && got === 'https://grcahead.com' + href && text.includes(price) && !banned.test(text) && !banned.test(await btn.innerText());
+    const ok = r.category === cat && got === 'https://grcahead.com' + href && text.includes(price) && (cat !== 'established' || /Govern plan/.test(text + await btn.innerText())) && !banned.test(text) && !banned.test(await btn.innerText());
     console.log((ok ? 'PASS ' : 'FAIL ') + name + ' -> ' + r.category + ' ' + got);
     if (!ok) failed++;
   }
