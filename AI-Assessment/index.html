@@ -164,11 +164,11 @@ td{padding:12px;border-bottom:1px solid var(--line);vertical-align:top;font-size
         <div id="primaryRecommendation" style="margin:16px 0"></div>
         <p style="margin-top:18px">Explore other ways GRC Ahead can help:</p>
         <div class="offering-links">
-          <a class="offering-link" href="https://grcahead.com/plans/discover" target="_blank" rel="noopener noreferrer">Discover — find the AI tools in use and assess their risks · €79 a month</a>
-          <a class="offering-link" href="https://grcahead.com/plans/manage" target="_blank" rel="noopener noreferrer">Manage — decide, approve and set rules for AI use · €149 a month</a>
-          <a class="offering-link" href="https://grcahead.com/plans/govern" target="_blank" rel="noopener noreferrer">Govern — show readiness for AI laws and frameworks · €249 a month</a>
-          <a class="offering-link" href="https://grcahead.com/ai-governance-gap-assessment" target="_blank" rel="noopener noreferrer">Expert AI Governance Assessment — written human review of up to three AI use cases · €495 fixed</a>
-          <a class="offering-link" href="https://grcahead.com/plans" target="_blank" rel="noopener noreferrer">Compare all plans</a>
+          <a class="offering-link" href="https://grcahead.com/plans/discover?from=free-check" target="_blank" rel="noopener noreferrer">Discover — find the AI tools in use and assess their risks · €79 a month</a>
+          <a class="offering-link" href="https://grcahead.com/plans/manage?from=free-check" target="_blank" rel="noopener noreferrer">Manage — decide, approve and set rules for AI use · €149 a month</a>
+          <a class="offering-link" href="https://grcahead.com/plans/govern?from=free-check" target="_blank" rel="noopener noreferrer">Govern — show readiness for AI laws and frameworks · €249 a month</a>
+          <a class="offering-link" href="https://grcahead.com/ai-governance-gap-assessment?from=free-check" target="_blank" rel="noopener noreferrer">Expert AI Governance Assessment — written human review of up to three AI use cases · €495 fixed</a>
+          <a class="offering-link" href="https://grcahead.com/plans?from=free-check" target="_blank" rel="noopener noreferrer">Compare all plans</a>
         </div>
         <p style="font-size:12px;margin-top:16px">Prices are in euro. Annual billing is also available on each plan page. Each plan includes everything in the plans before it.</p>
       </div>
@@ -301,24 +301,24 @@ function recommendFor(A){
     return {category:'foundations',
       message:'Several foundations of AI governance appear to be missing. The Expert AI Governance Assessment (€495 fixed) gives you a written review by GRC Ahead of up to three AI use cases and a practical 30-day action plan. If you prefer to start yourself, the Discover plan (€79 a month) helps you find the AI tools in use and assess their risks.',
       label:'Explore the €495 Expert AI Governance Assessment',
-      href:'https://grcahead.com/ai-governance-gap-assessment'};
+      href:'https://grcahead.com/ai-governance-gap-assessment?from=free-check'};
   }
   if((noCount>=1 || unsureCount>=3) && A.q1!=='yes'){
     return {category:'visibility',
       message:'You have some governance practices in place, but you do not yet have a clear picture of the AI tools in use. The Discover plan (€79 a month) helps you find them, record them in an AI inventory and assess their risks, with a personalised AI governance plan.',
       label:'See the Discover plan',
-      href:'https://grcahead.com/plans/discover'};
+      href:'https://grcahead.com/plans/discover?from=free-check'};
   }
   if(noCount>=1 || unsureCount>=3){
     return {category:'structure',
       message:'You know which AI tools are in use, but there are gaps or uncertainties in how AI use is decided, approved and documented. The Manage plan (€149 a month) adds a risk register, an AI use policy builder, an approved AI register and an approval workflow.',
       label:'See the Manage plan',
-      href:'https://grcahead.com/plans/manage'};
+      href:'https://grcahead.com/plans/manage?from=free-check'};
   }
   return {category:'established',
     message:'Your answers suggest a foundation for AI governance. The Govern plan (€249 a month) shows which AI laws may apply to your organisation and checks your readiness against the EU AI Act, ISO/IEC 42001 and NIST AI RMF, with a gap analysis and an improvement plan. This is a readiness view, not legal advice.',
     label:'See the Govern plan',
-    href:'https://grcahead.com/plans/govern'};
+    href:'https://grcahead.com/plans/govern?from=free-check'};
 }
 function showSection(id){
   if(id!=='assessment' && Object.keys(A).length < Q.length){

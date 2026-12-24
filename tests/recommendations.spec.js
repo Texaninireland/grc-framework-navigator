@@ -28,7 +28,7 @@ const banned = /Compliance plan|Compliance —|\$\s?\d|USD|consultation|discover
     const text = await page.locator('#recommendationText').innerText();
     const btn = page.locator('#primaryRecommendation a');
     const got = await btn.getAttribute('href');
-    const ok = r.category === cat && got === 'https://grcahead.com' + href && text.includes(price) && (cat !== 'established' || /Govern plan/.test(text + await btn.innerText())) && !banned.test(text) && !banned.test(await btn.innerText());
+    const ok = r.category === cat && got === 'https://grcahead.com' + href + '?from=free-check' && text.includes(price) && (cat !== 'established' || /Govern plan/.test(text + await btn.innerText())) && !banned.test(text) && !banned.test(await btn.innerText());
     console.log((ok ? 'PASS ' : 'FAIL ') + name + ' -> ' + r.category + ' ' + got);
     if (!ok) failed++;
   }
