@@ -24,6 +24,7 @@ body{margin:0;font-family:Inter,Segoe UI,Arial,sans-serif;background:#f4f7fa;col
 .hero .method{margin-top:18px;color:var(--gold);font-weight:700;letter-spacing:1.5px}
 .main{padding:26px 0 60px}
 .grid{display:grid;grid-template-columns:360px 1fr;gap:22px;align-items:start}
+.grid>*{min-width:0}/* lets the results table scroll inside its box on phones instead of widening the page */
 .card{background:#fff;border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow)}
 .side{position:sticky;top:18px;overflow:hidden}
 .sidehead{padding:20px 20px 14px;background:linear-gradient(180deg,#fff,#fbfcfd);border-bottom:1px solid var(--line)}
@@ -328,7 +329,10 @@ function showSection(id){
   document.querySelectorAll('.section').forEach(x=>x.classList.add('hidden'));
   document.getElementById(id).classList.remove('hidden');
   document.querySelectorAll('.stepbtn').forEach(b=>b.classList.toggle('active',b.dataset.section===id));
-  window.scrollTo({top:0,behavior:'smooth'});
+  // On phones and small tablets the journey card sits above the content, so scroll to the section itself (otherwise the visitor
+  // lands on the page header and has to scroll about two screens to find their result).
+  if(window.matchMedia('(max-width:900px)').matches && id!=='assessment') document.getElementById(id).scrollIntoView({behavior:'smooth',block:'start'});
+  else window.scrollTo({top:0,behavior:'smooth'});
 }
 function resetAll(){
   A={}; renderQuestions();renderResults();renderOverlap();renderNext();
